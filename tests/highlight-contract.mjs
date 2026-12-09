@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
+const engine=read('../app/core/typing-engine.js'),css=read('../app/styles.css');
+assert.match(engine,/this\.contentLayer\.append\(this\.glyphLayer\)/);
+assert.match(engine,/this\.contentLayer\.append\(this\.markerLayer\)/);
+assert.doesNotMatch(engine,/document\.body\.append\(this\.markerLayer\)/);
+assert.match(engine,/rect\.left-anchor\.left/);assert.match(engine,/rect\.top-anchor\.top/);
+assert.match(css,/\.typing-content-layer>\.typing-viewport-overlay\{[^}]*position:absolute!important/);
+assert.match(engine,/document\.fonts\?\.addEventListener\?\.\('loadingdone'/);
+console.log('✓ content-relative marker geometry contract');
