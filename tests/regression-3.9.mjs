@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {batchPrompt,parseBatch,validateBatchItem,batchDuplicate} from '../app/ai/batch.js';
+import {sessionProjection,statsPage,cohortKey} from '../app/core/stats-page.js';
+import {KeyboardMapper,keyboardSafe} from '../app/core/layouts.js';
+import {graphemes,normalizeForComparison} from '../app/core/normalization.js';
+import {normalizeSprintSeconds} from '../app/core/practice-lab.js';
+import {fontFamily} from '../app/core/local-fonts.js';
+import {BUILTIN_TEXTS} from '../app/data/builtin-texts.js';
+const options={language:'en',length:'short',level:3,topic:'Nature; Work',weakCharacters:['th','ing'],layoutId:'en-us'};
+const prompt=JSON.parse(batchPrompt(options,10,'Natural')[1].content);assert.deepEqual(prompt.topics,['Nature','Work']);assert.equal(prompt.count,10);assert.deepEqual(prompt.targetKeys,['th','ing']);
+const text='The clear morning began with a light wind across the field. A small group followed the path toward the river and talked about the changing seasons. Along the bank, sunlight reflected from the water and a quiet bird waited near the reeds. Each walker kept a steady pace, noticing the trees and the stones on the trail before turning toward home.';
+const items=parseBatch(JSON.stringify({passages:[{title:'A walk',text,language:'en'},{title:'Duplicate',text,language:'en'}]}),10);assert.equal(items.length,2);assert.ok(validateBatchItem(items[0],options).ok);assert.ok(!validateBatchItem(items[1],options,[text]).ok);assert.ok(batchDuplicate(text,text));assert.ok(!validateBatchItem({...items[0],language:'fa'},options).ok);assert.ok(!validateBatchItem({...items[0],text:text+'\u202E'},options).ok);
+const fixture={id:'a',language:'en',level:3,practiceMode:'text',strictAccuracy:true,sprintSeconds:30,startedAt:1000,endedAt:31000,events:[{type:'key',correct:true}],intervals:[1],text:'SECRET PASSAGE',summary:{reliable:true,wpm:40,accuracy:98,durationMs:30000,typed:100}};
+const projection=sessionProjection(fixture);assert.ok(!('text' in projection)&&!('events' in projection)&&!('intervals' in projection));assert.notEqual(cohortKey(fixture),cohortKey({...fixture,sprintSeconds:60}));assert.notEqual(cohortKey(fixture),cohortKey({...fixture,language:'fa'}));assert.equal(statsPage([projection,sessionProjection({...fixture,sprintSeconds:60})],cohortKey(fixture)).comparable.length,1);
+assert.deepEqual(graphemes('a\u0308','de'),['a\u0308']);assert.equal(normalizeForComparison('a\u0308','de'),'ä');assert.deepEqual(graphemes('می‌','fa'),['م','ی','‌']);assert.equal(new KeyboardMapper({profileId:'de-standard'}).hintFor('z','de').code,'KeyY');assert.equal(new KeyboardMapper({profileId:'unmapped'}).hintFor('a','en'),null);assert.equal(BUILTIN_TEXTS.filter(x=>x.language==='de').length,10);for(const t of BUILTIN_TEXTS.filter(x=>x.language==='de'))assert.deepEqual(keyboardSafe(t.text,'de-standard'),[]);
+assert.equal(normalizeSprintSeconds(73),73);assert.equal(normalizeSprintSeconds(601),0);assert.match(fontFamily('fa','Local'),/KeyFlowLocal-fa/);assert.match(fontFamily('de','unknown'),/system-ui/);
+console.log('✓ 3.9 batch validation, stats projection/cohorts, Unicode, German layout/content, timer and font fallbacks');
+
+import {TypingEngine} from '../app/core/typing-engine.js';
+const e=new TypingEngine({language:'de'});e.reset('äu');e.active=true;e._mark=()=>{};e._syncCurrent=()=>{};e._emitProgress=()=>{};e._feedback=()=>{};e._commitText('a',null);assert.equal(e.index,0);assert.equal(e.errors,0);e._commitText('\u0308',null);assert.equal(e.index,1);assert.equal(e.errors,0);e.active=false;
+console.log('✓ Combining-mark input split across commits does not falsely score the prefix as an error');

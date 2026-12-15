@@ -1,0 +1,82 @@
+[
+  {
+    "step": "Active typing",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "elapsed": 686,
+    "scroll": 27
+  },
+  {
+    "step": "Header above passage expanded (+68px)",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "elapsed": 1098.8999999999942,
+    "scroll": 27
+  },
+  {
+    "step": "Header collapsed",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "elapsed": 1382.1999999999825,
+    "scroll": 27
+  },
+  {
+    "step": "Resize 610x540",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "elapsed": 1636.6999999999825,
+    "scroll": 91
+  },
+  {
+    "step": "Resize 450x510",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "elapsed": 1871,
+    "scroll": 219
+  },
+  {
+    "step": "Resize 900x620",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "elapsed": 2120.2999999999884,
+    "scroll": 95
+  },
+  {
+    "step": "Font size 37px",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "elapsed": 2385.100000000006,
+    "scroll": 160
+  },
+  {
+    "step": "Scaled ancestor 85 percent",
+    "index": 175,
+    "dx": -91.91,
+    "dy": -32.29,
+    "elapsed": 2631.899999999994,
+    "scroll": 160
+  },
+  {
+    "step": "Restore scale",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "elapsed": 2878.6999999999825,
+    "scroll": 160
+  },
+  {
+    "step": "Continue typing",
+    "index": 187,
+    "dx": 0,
+    "dy": 0,
+    "elapsed": 3080.600000000006,
+    "scroll": 160
+  }
+]

@@ -1,0 +1,8 @@
+PASS: valid AppImage and checksum upload together
+PASS: missing secret fails before network request
+PASS: failed transport produces failed step
+PASS: HTTP 200 but incorrect server hash fails
+PASS: HTTP 200 but server reports failure
+PASS: checksum mismatch fails before network request
+PASS: missing AppImage fails before network request
+PASS: missing checksum fails before network request
