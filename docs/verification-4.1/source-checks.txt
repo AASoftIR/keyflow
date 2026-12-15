@@ -1,0 +1,242 @@
+
+> keyflow-next@4.1.0 check
+> npm test && node scripts/module-contract.mjs && node scripts/rust-contract.mjs && node scripts/tauri-version-contract.mjs && node scripts/build-contract.mjs && bash scripts/test-appimage-runtime-audit.sh
+
+
+> keyflow-next@4.1.0 test
+> node tests/run-tests.mjs && node tests/persian-dom-smoke.mjs && node tests/audio-smoke.mjs && node tests/audit-2.5.mjs && node tests/viewport.test.mjs && node tests/audit-2.6.mjs && node tests/highlight-contract.mjs && node tests/practice-lab.test.mjs && node tests/freshness.test.mjs && node tests/regression-2.8.mjs && node tests/regression-2.8.2.mjs && node tests/regression-3.0.mjs && node tests/regression-3.1.mjs && node tests/regression-3.2.mjs && node tests/regression-3.3.mjs && node tests/regression-3.4.mjs && node tests/regression-3.5.mjs && node tests/regression-3.6.mjs && node tests/regression-3.7.mjs && node tests/regression-3.8.mjs && node tests/regression-3.9.mjs && node tests/regression-4.0.mjs && node tests/regression-4.1.mjs
+
+✓ Persian renderer never uses CSS Custom Highlights even when available
+✓ normalizes Arabic Yeh/Kaf to Persian forms
+✓ removes Persian diacritics when advanced marks are off
+✓ script purity detects Persian and English correctly
+✓ standard Persian letter hints map to physical codes
+✓ EndeavourOS XKB Persian profile matches ir(pes) for high-risk keys
+✓ EndeavourOS XKB Windows compatibility profile mirrors ir(winkeys)
+✓ finger coach maps physical codes independent of language legend
+✓ learned mapping overrides static profile
+✓ all built-in texts are keyboard-safe for their default profile
+✓ built-in texts pass basic content validation
+✓ session summary computes net WPM, accuracy, and consistency
+✓ aggregates English and Persian separately
+✓ timing anomaly guard rejects impossible million-WPM sessions
+✓ long and endurance targets are genuinely longer by level
+✓ smart deck prefers exact level and avoids immediate repeats
+✓ skill rank is permanent while recommended difficulty remains bounded
+
+17 tests passed.
+✓ Persian DOM smoke: one RTL text node, independent viewport overlay, zero CSS highlights
+✓ audio adapter smoke: calm Cuelume keys/space/delete/error/completion mapping
+✓ 2.5 audit: settings migration tolerates JSON null and invalid nested calibration
+✓ 2.5 audit: provider configuration never saves plaintext API keys
+✓ 2.5 audit: mistake microscope groups real error words rather than letter salad
+✓ 2.5 audit: mistake microscope handles joined Persian words without splitting scripts
+✓ 2.5 audit: error timeline bins by text position, not key elapsed time
+✓ 2.5 audit: pace ghost and ETA are bounded and honest during warm-up
+✓ 2.5 audit: session comparison rejects unreliable historical data
+✓ 2.5 audit: daily quests exclude timing-anomalous runs and do not count passive time
+✓ 2.5 audit: deck respects excluded source IDs and prevents tag fallback leakage
+✓ 2.5 audit: reliable timing rejects events whose timestamps move backwards
+✓ 2.5 audit: custom API model and chat URLs always contain a separator
+✓ 2.5 audit: AI model discovery cache is isolated per API key/account
+✓ 2.5 audit: AI rejects wrong language tags instead of treating mutated validation as OK
+✓ 2.5 audit: AI rejects duplicates, retries and accepts a fresh second draft
+✓ 2.5 audit: frontend navigation/version and new features remain wired
+✓ 2.5 audit: per-key highlight painting defers geometry into requestAnimationFrame
+✓ 2.5 audit: backspace removes visible error markers before clearing the saved status
+✓ 2.5 audit: IndexedDB open failure is not cached forever and can retry
+✓ 2.5 audit: corrected errors are distinguished from raw accuracy penalties
+✓ 2.5 audit: deck reports when available library cannot fulfill target length
+✓ 2.5 audit: corrupted local deck/progression objects recover safely
+✓ 2.5 audit: daily variety requires distinct content, not recycled generated IDs
+✓ 2.5 audit: malformed saved provider configuration cannot crash AI studio
+
+Keyflow 2.5 regression audit: 23 passed, 0 failed
+✓ viewport: caret under lower edge scrolls down even between arbitrary character counts
+✓ viewport: caret over upper edge scrolls back up
+✓ viewport: scroll never exceeds content or becomes negative
+✓ viewport: section counts are correct at boundaries
+✓ viewport: readability zoom is bounded
+✓ viewport: buttons are excluded from typing interception
+✓ 2.6 contract: no fixed character-count scroll heuristic
+✓ 2.6 contract: auto-follow actually occurs on every current-key update
+✓ 2.6 contract: typing viewport is scrollable, not clipped
+✓ 2.6 contract: RTL glyph passage remains one uninterrupted text node
+✓ 2.6 contract: typing navigation has five interactive controls
+✓ 2.6 contract: cold launch explicitly skips IndexedDB library query
+✓ 2.6 contract: native runtime diagnostics run after initial practice
+✓ 2.6 contract: heatmap never forces calculations via idle callback timeout
+✓ 2.6 contract: idle timer disposes on navigation
+✓ 2.6 contract: idle control persists from settings
+✓ 2.6 contract: readability zoom stored independently of language
+✓ 2.6 contract: route guard stops stale completion dialogs
+✓ content-relative marker geometry contract
+✓ 2.7: sprint only allows known durations
+✓ 2.7: sprint timer uses active rather than wall time
+✓ 2.7: milestone clamped at passage end
+✓ 2.7: section accuracy report is exact
+✓ 2.7: RTL and ZWNJ remain in the same word
+✓ 2.7: recovery guidance distinguishes error rates
+✓ 2.7: bookmark identity follows normalized content
+✓ 2.7: bookmarks bounded and corrupted entries ignored
+✓ 2.7: strict mode cannot farm productive WPM by repeated wrong keys
+✓ freshness: yesterday source cannot come back tomorrow with same ID
+✓ freshness: the same text with a different ID is blocked on a subsequent day
+✓ freshness: near-identical story with edits is blocked rather than treated as new
+✓ freshness: a single deck protects all its components, not only composite ID
+✓ freshness: fresh-only prevents recycling even when requested length cannot be reached
+✓ freshness: explicit replay is allowed but normal selection never silently repeats
+✓ freshness: newness memory survives module-level repeated selection through localStorage
+✓ freshness: cooldown expires after 21 days unless source remains in a legacy-protected period
+✓ freshness: legacy 2.6.2 recent IDs/fingerprints survive migration and are not permanently blocked
+✓ freshness: language buckets are separate and different levels do not bypass quarantine
+✓ freshness: pool with identical content under two IDs contributes just one source
+✓ freshness: expanded English/Persian built-ins each contain at least 67 validated unique passages
+
+12 strict freshness tests passed.
+✓ 2.8: previewed sections are not marked as practiced
+✓ 2.8: old shown-only history is reconciled against real sessions
+✓ 2.8: mixed-session library history credits only reached sections
+✓ 2.8: Library includes sessions abandoned after actual typing, not preview-only passages
+✓ 2.8: mastery requires three different reliable completions, not XP or repeat grinding
+✓ 2.8: AI completion parser accepts OpenAI, Gemini, Workers, Responses and parts
+✓ 2.8: AI ignores nontext model catalog entries and can parse unexpected SSE
+✓ 2.8: AI sends modern token limits and adapts rejected sampling parameters
+
+8 Keyflow 2.8 regression tests passed.
+✓ 2.8.2: Dahl discovers public live models without any API key and selects MiniMax for writing
+✓ 2.8.2: Dahl POST matches documented OpenAI-compatible format and uses the key without leaking it
+✓ 2.8.2: Dahl token balance and invalid model errors have practical diagnostics with no credential disclosure
+✓ 2.8.2: OpenRouter returns visible-text exhaustion metadata rather than claiming a model-list success
+✓ 2.8.2: Typing engine attempts expose both real incorrect key and expected key in Latin and Persian
+✓ 2.8.2: Strict accuracy keeps the cursor and the wrong-key display formats special characters
+✓ 2.8.2: Typing UI has a reachable live wrong-vs-expected readout and non-blocking update path
+✓ 2.8.2: Generator recovers a reasoning-only length result once before switching models
+
+8 v2.8.2 checks passed.
+✓ v3.0: spaced review intervals adapt and never count invalid runs
+✓ v3.0: full completion tracks only reached mixed-deck sources even with Persian marks
+✓ v3.0: personal-best ghost is sourced from real reliable matching passage
+✓ v3.0: forensics identify wrong-vs-expected keys and authentic Persian mistake words
+✓ v3.0: fatigue detection requires baseline, distinguishes healthy vs deteriorating periods
+✓ v3.0: five real offline code workouts preserve syntax, whitespace and line breaks
+✓ v3.0: guided circuit remains evidence based; never advances on incomplete runs
+✓ v3.0: Data Vault roundtrip excludes secrets, blocks bad schema and malicious setting keys
+✓ v3.0: checkpoint accepts recent started work; rejects complete, expired and corrupted
+✓ v3.0: lab buttons and app wiring provide every new feature
+
+10 v3.0 checks passed.
+✓ v3.1: expanded library adds 35 original passages for each language with all five difficulties
+✓ v3.1: balanced session lengths remain within ±12% for a full pool at every level and duration
+✓ v3.1: no cross-difficulty fallback even when another level has many fresh texts
+✓ v3.1: sentence-aware excerpt never bisects a word or Persian sentence when possible
+✓ v3.1: partially displayed source retains complete original for anti-repeat protection
+✓ v3.1: topic-specific mixed decks honor the same upper length bound and reached-source identity
+✓ v3.1: Persian Library attributes mixed passage practice using grapheme rather than UTF-16 offsets
+✓ v3.1: new controls are wired into actual practice, not merely decorative UI
+✓ v3.1: marker resize handling is coalesced and never loops through ResizeObserver synchronously
+9 KeyFlow 3.1 regression checks passed.
+✓ v3.2: preview, start, and abandon do not consume texts or mutate seen storage
+✓ v3.2: only verified finish consumes one source and repeating the callback does not double count
+✓ v3.2: mixed sprint consumes fully completed parts only, not the trailing unfinished source
+✓ v3.2: migration releases falsely used passages while retaining actual completed sessions
+✓ v3.2: quick-mode and customization preferences survive migration and validation
+✓ v3.2: Speed mode has a hard two-call budget and does not retry HTTP 503 on same model
+✓ v3.2: Dahl quota / invalid key fail immediately with diagnostic trace and no credential disclosure
+✓ v3.2: reasoning-token exhaustion gets one adjusted recovery with increased token budget
+✓ v3.2: cancelled AI generation stops the planner before processing a late response
+✓ v3.2: health-aware routing temporarily avoids repeatedly empty models without blocking explicit choice
+✓ v3.2: provider credit failures never poison model health, and health records contain no secrets
+✓ v3.2: new interface exposes personalized appearance and bounded AI generation controls
+
+12 v3.2 reliability regression checks passed.
+✓ v3.3: stored visual and motion preferences survive migration
+✓ v3.3: invalid preferences use safe defaults without disturbing other settings
+✓ v3.3: ultra latency and reduced motion always suppress decorative animation
+✓ v3.3: session preparation duration and progress are bounded and deterministic
+✓ v3.3: four real quick routines target distinct practice behavior
+✓ v3.3: semantic keyboard navigation and search affordance exist in shell
+✓ v3.3: practice buttons are wired to executable modes rather than navigation placeholders
+✓ v3.3: small desktop can reach the typing passage while retaining advanced options
+✓ v3.3: effects never target the Persian text or fixed caret overlay
+✓ v3.3: AI generation journey reflects working result/validation stages
+✓ v3.3: no heavy renderer or new external UI frameworks are introduced
+
+11 KeyFlow Studio v3.3 checks passed.
+✓ v3.4: AI draft saves before Practice Now and is recoverable after a simulated restart
+✓ v3.4: merely opening and typing partially never consumes the pending passage
+✓ v3.4: only persisted full completion of the exact text clears its pending pointer
+✓ v3.4: an IndexedDB rejection never creates a misleading pending record
+✓ v3.4: a missing local database never silently pretends to save a passage
+✓ v3.4: stored pending snapshot never contains API keys or session data
+✓ v3.4: localStorage snapshot failures surface an honest warning while DB save survives
+✓ v3.4: difficulty actually changes prompt constraints in both languages
+✓ v3.4: AI generation auto-persists its draft and never starts unsaved text
+✓ v3.4: cold start prioritizes a pending AI text, and completion clears it
+✓ v3.4: key guide is adjacent to the passage, fixed-size, and updated without markup churn
+✓ v3.4: AI Studio can personalize from real local history and edit before practicing
+✓ v3.4: the AI Studio and Library expose recovery without treating drafts as completed
+
+13 KeyFlow 3.4 regression checks passed.
+✓ v3.5: difficulty, language, length, punctuation and pro pace change passage allowance
+✓ v3.5: remaining time uses active milliseconds and respects boundary
+✓ v3.5: time trial stops with one character, saves its actual effort and never credits text completion
+✓ v3.5: full passage under deadline is a pass, but partial sessions have a coverage-weighted grade
+✓ v3.5: Library retains partial time-trial detail but credits zero completed source parts
+✓ v3.5: Groq Qwen uses top-level reasoning_effort none, never OpenRouter reasoning map
+✓ v3.5: Groq GPT-OSS never turns low-effort into unsupported none or minimal
+✓ v3.5: a 1713+ character coherent draft can be sentence-trimmed locally, with one request
+✓ v3.5: 429 then reasoning-only length exhausts only two Groq calls and never requests 16000 tokens
+✓ v3.5: rate-limited models cool down immediately instead of earning three 429 failures
+✓ v3.5: practice UI exposes adaptive choice, partial report and auto countdown but no timer in key handler
+
+11 KeyFlow 3.5 regression checks passed.
+✓ v3.6: six AI training missions change actual Persian and English prompts
+✓ v3.6: weak transitions survive as whole prompt tokens rather than split letters
+✓ v3.6: AI Studio renders before any database scan and preloads only in the background
+✓ v3.6: renderer preserves instant key feedback but bounds secondary analytics paints
+✓ v3.6: accuracy goal controls, fixed-height feedback, and result badge are wired
+✓ v3.6: voice defaults and precision options are validated on migration
+✓ v3.6: voice coach never offers non-local/remote voices and stays silent when disabled
+✓ v3.6: automatic voice choice follows Persian/English practice language
+✓ v3.6: saved spoken coaching settings and local preview are reachable
+✓ v3.6: Groq deep review respects 900 tokens and bounded quota guidance is specific
+
+10 KeyFlow 3.6 regression checks passed.
+✓ v3.7: replay includes backspaces and preserves its complete event timeline
+✓ v3.7: replay seeking is monotonic and works for 12,000 recorded events
+✓ v3.7: frame profiler identifies stable, janky and severe frame streams
+✓ v3.7: frame profiler runs only when requested, supports abort and finishes
+✓ v3.7: layout hint cache invalidates when the user teaches a new physical key
+✓ v3.7: a long Persian passage reuses marker DOM and reads at most 18 status cells per paint
+✓ v3.7: new guided options persist with safe settings schema
+
+7 KeyFlow 3.7 regressions passed.
+✓ v3.8: versioned daily races are reproducible, vary by discipline and validate across 365 days
+✓ v3.8: custom challenge imports accept only bounded, validated passages and official daily identity
+✓ v3.8: coverage, goal and timing determine challenge score; partial and invalid runs cannot pass
+✓ v3.8: skill passport requires distinct, reliable and complete evidence instead of XP
+✓ v3.8: result card exports only local metrics and contains no credentials, typed passage or active content
+✓ v3.8: rolling burst calculation matches brute force for a long mixed-error sequence
+✓ v3.8: session database unavailability reports a real failure
+✓ v3.8: optional AI copyedit uses the same counted request budget and mocked transport
+✓ v3.8: AI quality review failure preserves a good draft and does not issue extra retries
+
+9 KeyFlow 3.8 regression checks passed.
+✓ 3.9 batch validation, stats projection/cohorts, Unicode, German layout/content, timer and font fallbacks
+✓ Combining-mark input split across commits does not falsely score the prefix as an error
+✓ Batch of ten: 8 ready, 2 intentional failures, only items 3 and 7 requested on retry; 10 ready after restart. Max concurrency 2.
+✓ Quota stops dispatch; retry-after retained.
+✓ Cancellation preserves pending items.
+✓ Catalog pagination and repeated cursor protection.
+✓ Queue filtering and completion-only advancement; measured error targets.
+✓ Library history paged aggregation matches legacy full aggregation: 272ms for two calculations of 1200 fixture sessions.
+✓ 4.1 Persian font fallback, local font preservation, grapheme-aware word lens, validated saved setups
+✓ external batch exchange validates independently, fills failed slots only, and never selects a provider
+✓ module contract: 52 app modules parsed; all local imports resolve to real exports
+✓ rust contract: owned GPU strings + SOCKS5/SOCKS5H proxy transport + E0716 regression blocked
+✓ Tauri stack contract: tauri/runtime/runtime-wry 2.12.0 / utils 2.10.0 / macros+codegen+build 2.7.0 / JS API 2.12.0
+✓ build contract: repaired Tauri 2.12 AppImage stack + precise Mesa ABI audit + Node 22 + Serv00 + EndeavourOS target
+✓ audit accepts media-complete Tauri AppImage
+✓ audit rejects bundled libwayland-client.so.0
+✓ audit rejects AppImage missing appsrc/WebAudio media plugin

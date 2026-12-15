@@ -1,0 +1,92 @@
+{
+  "actualFonts": [
+    {
+      "familyName": "Noto Sans Arabic",
+      "postScriptName": "NotoSansArabic-Regular",
+      "isCustomFont": false,
+      "glyphCount": 1005
+    }
+  ],
+  "externalBatch": {
+    "attempts": [
+      1,
+      2,
+      1
+    ],
+    "validated": 3,
+    "provider": "external"
+  },
+  "before": {
+    "idx": 0,
+    "dx": 0,
+    "dy": 0,
+    "focus": "practice-input-sink",
+    "font": "Vazirmatn, \"Noto Sans Arabic\", \"Noto Sans Arabic UI\", \"DejaVu Sans\", Tahoma, Arial, sans-serif, sans-serif",
+    "color": "rgb(225, 231, 238)",
+    "oneTextNode": true,
+    "passageTop": 396.59375,
+    "word": "در",
+    "clock": "00:00"
+  },
+  "typed": {
+    "idx": 20,
+    "dx": 0,
+    "dy": 0,
+    "focus": "practice-input-sink",
+    "font": "Vazirmatn, \"Noto Sans Arabic\", \"Noto Sans Arabic UI\", \"DejaVu Sans\", Tahoma, Arial, sans-serif, sans-serif",
+    "color": "rgb(225, 231, 238)",
+    "oneTextNode": true,
+    "passageTop": 396.59375,
+    "word": "بودند:",
+    "clock": "00:00"
+  },
+  "changed": {
+    "idx": 20,
+    "dx": 0,
+    "dy": 0.015625,
+    "focus": "practice-input-sink",
+    "font": "\"Noto Sans Arabic\", Vazirmatn, \"Noto Sans Arabic\", \"Noto Sans Arabic UI\", \"DejaVu Sans\", Tahoma, Arial, sans-serif, sans-serif",
+    "color": "rgb(225, 231, 238)",
+    "oneTextNode": true,
+    "passageTop": 500.59375,
+    "word": "بودند:",
+    "clock": "00:00"
+  },
+  "reset": {
+    "idx": 20,
+    "dx": 0,
+    "dy": 0,
+    "focus": "practice-input-sink",
+    "font": "Vazirmatn, \"Noto Sans Arabic\", \"Noto Sans Arabic UI\", \"DejaVu Sans\", Tahoma, Arial, sans-serif, sans-serif",
+    "color": "rgb(225, 231, 238)",
+    "oneTextNode": true,
+    "passageTop": 396.59375,
+    "word": "بودند:",
+    "clock": "00:00"
+  },
+  "opened": {
+    "idx": 20,
+    "dx": 0,
+    "dy": 0,
+    "focus": "practice-input-sink",
+    "font": "Vazirmatn, \"Noto Sans Arabic\", \"Noto Sans Arabic UI\", \"DejaVu Sans\", Tahoma, Arial, sans-serif, sans-serif",
+    "color": "rgb(225, 231, 238)",
+    "oneTextNode": true,
+    "passageTop": 680.59375,
+    "word": "بودند:",
+    "clock": "00:01"
+  },
+  "compact": {
+    "idx": 20,
+    "dx": 0,
+    "dy": 0,
+    "focus": "practice-input-sink",
+    "font": "Vazirmatn, \"Noto Sans Arabic\", \"Noto Sans Arabic UI\", \"DejaVu Sans\", Tahoma, Arial, sans-serif, sans-serif",
+    "color": "rgb(225, 231, 238)",
+    "oneTextNode": true,
+    "passageTop": 428.640625,
+    "word": "بودند:",
+    "clock": "00:01"
+  },
+  "errors": []
+}

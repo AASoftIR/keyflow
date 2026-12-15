@@ -1,0 +1,49 @@
+{
+  "en": {
+    "language": "en",
+    "completed": 944,
+    "errors": 0,
+    "renderDelay": {
+      "avg": 9.170000000006985,
+      "p95": 16.5
+    },
+    "events": 944,
+    "firstErrors": []
+  },
+  "stats": {
+    "mockSessions": 1200,
+    "eventsEach": 1800,
+    "open": "61 ms to chart",
+    "rows": 48,
+    "older": "43 ms to chart"
+  },
+  "library": {
+    "firstCardsMs": 77,
+    "cards": 24,
+    "historyMs": 776,
+    "history": "History: last 1201 sessions in English (up to 2000)"
+  },
+  "fa": {
+    "language": "fa",
+    "completed": 998,
+    "errors": 0,
+    "renderDelay": {
+      "avg": 8.146511627905353,
+      "p95": 16
+    },
+    "events": 998,
+    "firstErrors": []
+  },
+  "de": {
+    "language": "de",
+    "completed": 517,
+    "errors": 0,
+    "renderDelay": {
+      "avg": 8.224444444449102,
+      "p95": 15.900000000023283
+    },
+    "events": 517,
+    "firstErrors": []
+  },
+  "pageErrors": []
+}

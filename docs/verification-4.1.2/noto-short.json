@@ -1,0 +1,94 @@
+{
+  "uiFontOverride": "Noto Sans Arabic",
+  "shortPoolNotice": "Fresh-only deck: 830 characters below the requested length. Keyflow prefers a shorter new passage over recycling an old one.",
+  "actualFonts": [
+    {
+      "familyName": "Noto Sans Arabic",
+      "postScriptName": "NotoSansArabic-Regular",
+      "isCustomFont": false,
+      "glyphCount": 173
+    }
+  ],
+  "externalBatch": {
+    "attempts": [
+      1,
+      2,
+      1
+    ],
+    "validated": 3,
+    "provider": "external"
+  },
+  "before": {
+    "idx": 0,
+    "dx": 0,
+    "dy": 0,
+    "focus": "practice-input-sink",
+    "font": "Vazirmatn, \"Noto Sans Arabic\", \"Noto Sans Arabic UI\", \"DejaVu Sans\", Tahoma, Arial, sans-serif, sans-serif",
+    "color": "rgb(225, 231, 238)",
+    "oneTextNode": true,
+    "passageTop": 385.34375,
+    "word": "وقتی",
+    "clock": "00:00"
+  },
+  "typed": {
+    "idx": 20,
+    "dx": 0,
+    "dy": 0,
+    "focus": "practice-input-sink",
+    "font": "Vazirmatn, \"Noto Sans Arabic\", \"Noto Sans Arabic UI\", \"DejaVu Sans\", Tahoma, Arial, sans-serif, sans-serif",
+    "color": "rgb(225, 231, 238)",
+    "oneTextNode": true,
+    "passageTop": 385.34375,
+    "word": "عجیبی",
+    "clock": "00:00"
+  },
+  "changed": {
+    "idx": 20,
+    "dx": 0,
+    "dy": 0,
+    "focus": "practice-input-sink",
+    "font": "\"Noto Sans Arabic\", Vazirmatn, \"Noto Sans Arabic\", \"Noto Sans Arabic UI\", \"DejaVu Sans\", Tahoma, Arial, sans-serif, sans-serif",
+    "color": "rgb(225, 231, 238)",
+    "oneTextNode": true,
+    "passageTop": 516.34375,
+    "word": "عجیبی",
+    "clock": "00:00"
+  },
+  "reset": {
+    "idx": 20,
+    "dx": 0,
+    "dy": 0,
+    "focus": "practice-input-sink",
+    "font": "Vazirmatn, \"Noto Sans Arabic\", \"Noto Sans Arabic UI\", \"DejaVu Sans\", Tahoma, Arial, sans-serif, sans-serif",
+    "color": "rgb(225, 231, 238)",
+    "oneTextNode": true,
+    "passageTop": 385.34375,
+    "word": "عجیبی",
+    "clock": "00:01"
+  },
+  "opened": {
+    "idx": 20,
+    "dx": 0,
+    "dy": 0,
+    "focus": "practice-input-sink",
+    "font": "Vazirmatn, \"Noto Sans Arabic\", \"Noto Sans Arabic UI\", \"DejaVu Sans\", Tahoma, Arial, sans-serif, sans-serif",
+    "color": "rgb(225, 231, 238)",
+    "oneTextNode": true,
+    "passageTop": 697.734375,
+    "word": "عجیبی",
+    "clock": "00:01"
+  },
+  "compact": {
+    "idx": 20,
+    "dx": 0,
+    "dy": 0,
+    "focus": "practice-input-sink",
+    "font": "Vazirmatn, \"Noto Sans Arabic\", \"Noto Sans Arabic UI\", \"DejaVu Sans\", Tahoma, Arial, sans-serif, sans-serif",
+    "color": "rgb(225, 231, 238)",
+    "oneTextNode": true,
+    "passageTop": 439.21875,
+    "word": "عجیبی",
+    "clock": "00:01"
+  },
+  "errors": []
+}

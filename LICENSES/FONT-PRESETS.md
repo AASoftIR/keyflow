@@ -1,0 +1,3 @@
+# Font presets (no bundled font files)
+
+KeyFlow uses CSS family names for fonts already installed on the user's system. Noto Sans, Noto Serif, Noto Naskh Arabic and Noto Sans Arabic are distributed by the upstream Noto projects under the SIL Open Font License 1.1 (https://github.com/notofonts/). DejaVu Sans is distributed under the DejaVu/Bitstream Vera-derived license (https://dejavu-fonts.github.io/License.html). System UI, Tahoma and other fallbacks refer to installed fonts; their availability and license vary by OS. No proprietary or open font binaries are included in this ZIP. User-imported local fonts remain local; users must have permission to use them. If a family is not installed or local import fails, the system fallback is used.

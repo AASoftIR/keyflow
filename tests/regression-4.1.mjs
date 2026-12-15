@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {fontFamily,FONT_PRESETS} from '../app/core/local-fonts.js';
+import {wordLens,normalizePracticeProfile,normalizePracticeProfiles,normalizeReadingSpacing} from '../app/ui/reading-workspace.js';
+import {wordBoundaries} from '../app/core/practice-lab.js';
+import {graphemes} from '../app/core/normalization.js';
+const font=fontFamily('fa','System');assert.match(font,/^"Vazirmatn","Noto Sans Arabic"/);assert.doesNotMatch(font,/Noto Naskh/);assert.match(fontFamily('fa','Noto Naskh Arabic'),/^"Noto Naskh Arabic"/);assert.match(fontFamily('fa','Local'),/^"KeyFlowLocal-fa"/);assert.ok(FONT_PRESETS.fa.includes('Noto Sans Arabic'));
+const w=wordBoundaries(graphemes('می‌روم به خانه','fa'));assert.equal(wordLens(w,0).word,'می‌روم');assert.equal(wordLens(w,3).percent,50);assert.equal(wordLens(w,6).word,'به');assert.equal(wordLens(w,100).percent,100);assert.equal(normalizeReadingSpacing('unknown'),'balanced');
+const profile=normalizePracticeProfile({name:'Persian 60',language:'fa',length:'long',level:3,sprintSeconds:60,strictAccuracy:true,accuracyGoal:97});assert.equal(profile.sprintSeconds,60);assert.equal(profile.language,'fa');assert.equal(profile.accuracyGoal,97);assert.equal(normalizePracticeProfiles([profile,{...profile,name:'persian 60'}]).length,1);assert.equal(normalizePracticeProfile({...profile,timeTrialMode:'pro'}).sprintSeconds,0);assert.equal(normalizePracticeProfile({name:'  '}),null);
+console.log('✓ 4.1 Persian font fallback, local font preservation, grapheme-aware word lens, validated saved setups');
+import {newBatch,importExternalBatch} from '../app/ai/batch-queue.js';
+import {BUILTIN_TEXTS} from '../app/data/builtin-texts.js';
+const fixtures=BUILTIN_TEXTS.filter(x=>x.language==='en'&&x.text.length>=320&&x.text.length<=620).slice(0,3);
+let external=newBatch({provider:'external',model:'manual JSON',options:{language:'en',length:'short',level:3,topic:'Nature',weakCharacters:[],layoutId:'en-us'},count:3,punctuation:'Natural'},'external-test');
+importExternalBatch(external,JSON.stringify({passages:[fixtures[0],{title:'too short',text:'tiny'},fixtures[1]]}));
+assert.deepEqual(external.items.map(x=>x.state),['ready','failed','ready']);const ready=external.items[0].text;
+importExternalBatch(external,JSON.stringify({passages:[fixtures[2]]}));assert.deepEqual(external.items.map(x=>x.state),['ready','ready','ready']);assert.equal(external.items[0].text,ready);assert.equal(external.items[0].attempts,1);assert.equal(external.items[1].attempts,2);assert.throws(()=>importExternalBatch({...external,provider:'openrouter'},'{}'));
+console.log('✓ external batch exchange validates independently, fills failed slots only, and never selects a provider');

@@ -1,0 +1,8 @@
+# Upgrade to 4.1.0
+
+1. Back up KeyFlow with Data Vault. Copy the complete extracted `keyflow/` contents into the existing repository, including `.github`. Keep the application identifier and existing settings/database.
+2. Push to main to trigger the existing AppImage build and automatic Serv00 upload. No new token or GitHub artifact storage. Missing credentials and receipt/hash mismatches fail the upload step.
+3. Open Persian practice. The System font preset now favors sans-serif Persian. If a previous explicit Naskh or local font remains selected, click **Aa · Text appearance → Restore readable text**. This intentionally resets only readability preferences; it does not reset progress. On Arch, `fc-match 'Noto Sans Arabic'` checks the installed face. If not installed, the official `noto-fonts` package supplies Noto fonts; install via the system package manager if desired. No fonts are shipped in this ZIP.
+4. Type several characters, change line spacing/font/size, close the typography panel, resize the window and verify alignment and focus. Options and Training details reveal existing advanced controls; Saved setups stores named practice configurations.
+5. AI Studio: choose language, level, length, topic and count, then use External batch exchange to copy a prompt and paste the JSON. Review and approve drafts. The connected API path remains available.
+6. Run `npm run check`. For browser checks install Playwright and Chromium as in CI, then `python3 tests/run-v41-reading-browser.py`. The full-origin and native CI tests remain necessary before calling this a stable public release.

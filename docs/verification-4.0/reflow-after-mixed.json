@@ -1,0 +1,112 @@
+[
+  {
+    "step": "Active typing",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "highlightOffset": null,
+    "expectedOffset": 175,
+    "focus": true,
+    "elapsed": 700.5,
+    "scroll": 27
+  },
+  {
+    "step": "Header above passage expanded (+68px)",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "highlightOffset": null,
+    "expectedOffset": 175,
+    "focus": true,
+    "elapsed": 1131.6999999999534,
+    "scroll": 27
+  },
+  {
+    "step": "Header collapsed",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "highlightOffset": null,
+    "expectedOffset": 175,
+    "focus": true,
+    "elapsed": 1398.5,
+    "scroll": 27
+  },
+  {
+    "step": "Resize 610x540",
+    "index": 175,
+    "dx": 0,
+    "dy": -0.02,
+    "highlightOffset": null,
+    "expectedOffset": 175,
+    "focus": true,
+    "elapsed": 1661.0999999999767,
+    "scroll": 91
+  },
+  {
+    "step": "Resize 450x510",
+    "index": 175,
+    "dx": 0,
+    "dy": 0.02,
+    "highlightOffset": null,
+    "expectedOffset": 175,
+    "focus": true,
+    "elapsed": 1906.6999999999534,
+    "scroll": 219
+  },
+  {
+    "step": "Resize 900x620",
+    "index": 175,
+    "dx": 0,
+    "dy": -0.03,
+    "highlightOffset": null,
+    "expectedOffset": 175,
+    "focus": true,
+    "elapsed": 2155.79999999993,
+    "scroll": 95
+  },
+  {
+    "step": "Font size 37px",
+    "index": 175,
+    "dx": 0,
+    "dy": -0.03,
+    "highlightOffset": null,
+    "expectedOffset": 175,
+    "focus": true,
+    "elapsed": 2447.5999999999767,
+    "scroll": 160
+  },
+  {
+    "step": "Scaled ancestor 85 percent",
+    "index": 175,
+    "dx": 0,
+    "dy": -0.03,
+    "highlightOffset": null,
+    "expectedOffset": 175,
+    "focus": true,
+    "elapsed": 2715.6999999999534,
+    "scroll": 160
+  },
+  {
+    "step": "Restore scale",
+    "index": 175,
+    "dx": 0,
+    "dy": -0.03,
+    "highlightOffset": null,
+    "expectedOffset": 175,
+    "focus": true,
+    "elapsed": 2959.79999999993,
+    "scroll": 160
+  },
+  {
+    "step": "Continue typing",
+    "index": 187,
+    "dx": 0,
+    "dy": -0.03,
+    "highlightOffset": null,
+    "expectedOffset": 187,
+    "focus": true,
+    "elapsed": 3183.399999999907,
+    "scroll": 160
+  }
+]
