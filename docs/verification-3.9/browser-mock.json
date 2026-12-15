@@ -1,0 +1,43 @@
+{
+  "en": {
+    "language": "en",
+    "completed": 948,
+    "errors": 0,
+    "renderDelay": {
+      "avg": 10.413414634145205,
+      "p95": 16.199999999953434
+    },
+    "events": 948,
+    "firstErrors": []
+  },
+  "stats": {
+    "mockSessions": 1200,
+    "eventsEach": 1800,
+    "open": "68 ms to chart",
+    "rows": 48,
+    "older": "43 ms to chart"
+  },
+  "fa": {
+    "language": "fa",
+    "completed": 982,
+    "errors": 0,
+    "renderDelay": {
+      "avg": 8.156626506026901,
+      "p95": 15.599999999860302
+    },
+    "events": 982,
+    "firstErrors": []
+  },
+  "de": {
+    "language": "de",
+    "completed": 517,
+    "errors": 0,
+    "renderDelay": {
+      "avg": 8.927272727263203,
+      "p95": 15.900000000139698
+    },
+    "events": 517,
+    "firstErrors": []
+  },
+  "pageErrors": []
+}

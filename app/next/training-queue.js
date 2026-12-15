@@ -1,0 +1,10 @@
+export const PRACTICE_QUEUE_KEY='keyflow.practice-queue.v1';
+export const QUEUE_LENGTHS={any:[0,Infinity],short:[20,620],medium:[621,1050],long:[1051,2400],endurance:[2401,Infinity]};
+export function planPracticeQueue(passages,{language,level='all',length='any',topic='',count=3,history=new Map()}={}){
+  const [min,max]=QUEUE_LENGTHS[length]||QUEUE_LENGTHS.any;const tokens=topic.toLocaleLowerCase().split(/[;؛]/).map(x=>x.trim()).filter(Boolean);
+  const candidates=passages.filter(t=>t.language===language&&(level==='all'||Number(t.level)===Number(level))&&t.text.length>=min&&t.text.length<=max&&(!tokens.length||tokens.some(q=>`${t.title} ${(t.tags||[]).join(' ')}`.toLocaleLowerCase().includes(q))));
+  const ids=new Set(),texts=new Set();return candidates.sort((a,b)=>(history.get(a.id)?.completions||0)-(history.get(b.id)?.completions||0)||(history.get(a.id)?.lastAt||0)-(history.get(b.id)?.lastAt||0)).filter(t=>{const text=t.text.trim().normalize('NFC');if(ids.has(t.id)||texts.has(text))return false;ids.add(t.id);texts.add(text);return true;}).slice(0,Math.max(1,Math.min(10,Number(count)||3)));
+}
+export function advancePracticeQueue(queue,session){if(!queue||session?.completionReason!=='passage'||session.textId!==queue.ids?.[queue.index])return queue;return {...queue,index:queue.index+1};}
+export function errorTargets(aggregate){return [...(aggregate.weakKeys||[]).filter(x=>x.errors>0).map(x=>({...x,target:x.char,type:'key'})),...(aggregate.weakPairs||[]).filter(x=>x.errors>0).map(x=>({...x,target:x.pair,type:'pair'}))].sort((a,b)=>b.errors-a.errors||b.errorRate-a.errorRate).slice(0,16);}
+export function targetDrill(target,passages,language){const words=new Set();for(const p of passages){if(p.language!==language)continue;for(const word of p.text.split(/\s+/u)){if(word.includes(target)&&word.length<48){const clean=word.replace(/^[,.!?،؛؟]+|[,.!?،؛؟]+$/g,'');words.add(clean.includes(target)?clean:word);}if(words.size>=12)break;}if(words.size>=12)break;}const line=[...words].filter(Boolean).join(' ')||String(target).trim();return line?Array(5).fill(line).join(' '):'';}
