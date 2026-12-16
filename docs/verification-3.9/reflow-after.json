@@ -1,0 +1,66 @@
+[
+  {
+    "step": "Active typing",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "elapsed": 691.8999999999069,
+    "scroll": 27
+  },
+  {
+    "step": "Header above passage expanded (+68px)",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "elapsed": 1092.6000000000931,
+    "scroll": 27
+  },
+  {
+    "step": "Header collapsed",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "elapsed": 1350.6999999999534,
+    "scroll": 27
+  },
+  {
+    "step": "Resize 610x540",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "elapsed": 1592.3000000000466,
+    "scroll": 91
+  },
+  {
+    "step": "Resize 450x510",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "elapsed": 1826.1000000000931,
+    "scroll": 219
+  },
+  {
+    "step": "Resize 900x620",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "elapsed": 2062.5,
+    "scroll": 95
+  },
+  {
+    "step": "Font size 37px",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "elapsed": 2306.6999999999534,
+    "scroll": 160
+  },
+  {
+    "step": "Continue typing",
+    "index": 187,
+    "dx": 0,
+    "dy": 0,
+    "elapsed": 2503.899999999907,
+    "scroll": 160
+  }
+]

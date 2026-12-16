@@ -1,0 +1,64 @@
+version: 2.1
+parameters:
+  deliver:
+    type: boolean
+    default: true
+jobs:
+  appimage:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: large
+    environment:
+      CI_DELIVERY_ENABLED: "<< pipeline.parameters.deliver >>"
+      CIRCLE_PIPELINE_ID: "<< pipeline.id >>"
+      KEYFLOW_PIPELINE_NUMBER: "<< pipeline.number >>"
+      APPIMAGE_EXTRACT_AND_RUN: "1"
+      CARGO_INCREMENTAL: "0"
+      CARGO_TERM_COLOR: never
+      CARGO_REGISTRIES_CRATES_IO_PROTOCOL: sparse
+      npm_config_audit: "false"
+      npm_config_fund: "false"
+    steps:
+      - checkout
+      - run:
+          name: Full tests and native AppImage build
+          command: bash scripts/circleci/build-logged.sh
+          no_output_timeout: 20m
+      - run:
+          name: Send failed-build diagnostics to Serv00
+          command: bash scripts/circleci/failure.sh
+          when: on_fail
+          no_output_timeout: 20m
+      - run:
+          name: Deliver verified AppImage and checksums independently
+          command: bash scripts/circleci/deliver.sh
+          when: on_success
+          no_output_timeout: 35m
+  collect-failure:
+    machine:
+      image: ubuntu-2204:current
+    resource_class: medium
+    environment:
+      CIRCLE_PIPELINE_ID: "<< pipeline.id >>"
+      KEYFLOW_PIPELINE_NUMBER: "<< pipeline.number >>"
+    steps:
+      - checkout
+      - run:
+          name: Collect available CircleCI setup and runner logs
+          command: bash scripts/circleci/collect-failure.sh
+          no_output_timeout: 20m
+workflows:
+  keyflow-native:
+    jobs:
+      - appimage:
+          context: aasoft-delivery
+          filters:
+            branches:
+              only: [main, master]
+      - collect-failure:
+          context: aasoft-delivery
+          requires:
+            - appimage: [failed, canceled, unauthorized, not_run]
+          filters:
+            branches:
+              only: [main, master]

@@ -1,0 +1,112 @@
+[
+  {
+    "step": "Active typing",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "highlightOffset": 175,
+    "expectedOffset": 175,
+    "focus": true,
+    "elapsed": 708.7000000000698,
+    "scroll": 27
+  },
+  {
+    "step": "Header above passage expanded (+68px)",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "highlightOffset": 175,
+    "expectedOffset": 175,
+    "focus": true,
+    "elapsed": 1126.6000000000931,
+    "scroll": 27
+  },
+  {
+    "step": "Header collapsed",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "highlightOffset": 175,
+    "expectedOffset": 175,
+    "focus": true,
+    "elapsed": 1404.3000000000466,
+    "scroll": 27
+  },
+  {
+    "step": "Resize 610x540",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "highlightOffset": 175,
+    "expectedOffset": 175,
+    "focus": true,
+    "elapsed": 1689.9000000000233,
+    "scroll": 219
+  },
+  {
+    "step": "Resize 450x510",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "highlightOffset": 175,
+    "expectedOffset": 175,
+    "focus": true,
+    "elapsed": 1959.9000000000233,
+    "scroll": 346
+  },
+  {
+    "step": "Resize 900x620",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "highlightOffset": 175,
+    "expectedOffset": 175,
+    "focus": true,
+    "elapsed": 2221.600000000093,
+    "scroll": 159
+  },
+  {
+    "step": "Font size 37px",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "highlightOffset": 175,
+    "expectedOffset": 175,
+    "focus": true,
+    "elapsed": 2516.70000000007,
+    "scroll": 161
+  },
+  {
+    "step": "Scaled ancestor 85 percent",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "highlightOffset": 175,
+    "expectedOffset": 175,
+    "focus": true,
+    "elapsed": 2812.4000000000233,
+    "scroll": 161
+  },
+  {
+    "step": "Restore scale",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "highlightOffset": 175,
+    "expectedOffset": 175,
+    "focus": true,
+    "elapsed": 3075.5,
+    "scroll": 161
+  },
+  {
+    "step": "Continue typing",
+    "index": 187,
+    "dx": 0,
+    "dy": 0,
+    "highlightOffset": 187,
+    "expectedOffset": 187,
+    "focus": true,
+    "elapsed": 3328.600000000093,
+    "scroll": 161
+  }
+]

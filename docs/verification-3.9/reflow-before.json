@@ -1,0 +1,66 @@
+[
+  {
+    "step": "Active typing",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "elapsed": 688.3000000000175,
+    "scroll": 33
+  },
+  {
+    "step": "Header above passage expanded (+68px)",
+    "index": 175,
+    "dx": 0,
+    "dy": -91,
+    "elapsed": 1060.8000000000175,
+    "scroll": 33
+  },
+  {
+    "step": "Header collapsed",
+    "index": 175,
+    "dx": 0,
+    "dy": -23,
+    "elapsed": 1307.3999999999942,
+    "scroll": 33
+  },
+  {
+    "step": "Resize 610x540",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "elapsed": 1553.5,
+    "scroll": 97
+  },
+  {
+    "step": "Resize 450x510",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "elapsed": 1790,
+    "scroll": 288
+  },
+  {
+    "step": "Resize 900x620",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "elapsed": 2036,
+    "scroll": 89
+  },
+  {
+    "step": "Font size 37px",
+    "index": 175,
+    "dx": 0,
+    "dy": 0,
+    "elapsed": 2283.3000000000175,
+    "scroll": 167
+  },
+  {
+    "step": "Continue typing",
+    "index": 187,
+    "dx": 0,
+    "dy": 0,
+    "elapsed": 2484.100000000006,
+    "scroll": 167
+  }
+]

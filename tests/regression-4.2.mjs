@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {newBatch,importExternalBatch,exportBatchDrafts} from '../app/ai/batch-queue.js';
+import {orderLibrary} from '../app/core/library-analytics.js';
+import {BUILTIN_TEXTS} from '../app/data/builtin-texts.js';
+const texts=BUILTIN_TEXTS.filter(x=>x.language==='en'&&x.text.length>=320&&x.text.length<=620).slice(0,3);
+const batch=newBatch({provider:'external',model:'manual JSON',options:{language:'en',length:'short',level:3,topic:'Nature',weakCharacters:[],layoutId:'en-us'},count:3,punctuation:'Natural'},'positions');
+importExternalBatch(batch,JSON.stringify({passages:[texts[0],null,texts[2]]}));
+assert.deepEqual(batch.items.map(i=>i.state),['ready','failed','ready']);assert.equal(batch.items[2].title,texts[2].title);
+assert.deepEqual(batch.items.map(i=>i.attempts),[1,1,1]);assert.equal(exportBatchDrafts(batch).passages.length,2);
+const first=batch.items[0].text,last=batch.items[2].text;
+importExternalBatch(batch,JSON.stringify({passages:[texts[1]]}));assert.deepEqual(batch.items.map(i=>i.attempts),[1,2,1]);assert.equal(batch.items[0].text,first);assert.equal(batch.items[2].text,last);
+const output=exportBatchDrafts({...batch,token:'secret',options:{...batch.options,apiKey:'secret'}});assert.equal(output.passages.length,3);assert.ok(!JSON.stringify(output).includes('secret'));assert.deepEqual(Object.keys(output.passages[0]),['title','text','language']);assert.deepEqual(exportBatchDrafts(null),{passages:[]});
+console.log('PASS 4.2: malformed external batch item retains position; only failed item retried; validated export excludes configuration');
+const items=[{id:'a',title:'Zulu',text:'abcd'},{id:'b',title:'Alpha',text:'abc'},{id:'c',title:'Beta',text:'ab'}];
+const history=new Map([['a',{lastAt:300,completions:2}],['b',{lastAt:200,completions:1}]]);
+const ids=x=>x.map(i=>i.id);assert.deepEqual(ids(orderLibrary(items,history,'title')),['b','c','a']);assert.deepEqual(ids(orderLibrary(items,history,'recent')),['a','b','c']);assert.deepEqual(ids(orderLibrary(items,history,'least')),['c','b','a']);assert.deepEqual(ids(orderLibrary(items,history,'shortest')),['c','b','a']);assert.deepEqual(ids(items),['a','b','c']);
+console.log('PASS 4.2: four library sort modes, deterministic order and original collection preserved');
